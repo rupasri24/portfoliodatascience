@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rupasri Yerra — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --purple:#7B2FFF;
+  --purple-light:#f0e8ff;
+  --dark:#111;
+  --gray:#555;
+  --light-gray:#f7f7f7;
+  --border:#e8e8e8;
+  --font:'Plus Jakarta Sans',sans-serif;
+}
+html{scroll-behavior:smooth;}
+body{font-family:var(--font);background:#fff;color:var(--dark);overflow-x:hidden;}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:1.25rem 5rem;
+  background:rgba(255,255,255,0.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--border);
+}
+.nav-logo{font-weight:800;font-size:1.1rem;color:var(--dark);text-decoration:none;letter-spacing:-0.02em;}
+.nav-logo span{color:var(--purple);}
+.nav-links{display:flex;gap:2.5rem;list-style:none;align-items:center;}
+.nav-links a{font-size:0.95rem;font-weight:500;color:var(--gray);text-decoration:none;transition:color 0.2s;}
+.nav-links a:hover,.nav-links a.active{color:var(--dark);}
+.nav-contact{
+  background:var(--purple);color:#fff;
+  padding:0.55rem 1.4rem;border-radius:50px;
+  font-size:0.88rem;font-weight:600;text-decoration:none;
+  transition:opacity 0.2s;
+}
+.nav-contact:hover{opacity:0.85;}
+
+/* HERO */
+#hero{
+  min-height:100vh;
+  display:grid;grid-template-columns:1fr 1fr;
+  align-items:center;
+  padding:0 5rem;
+  gap:3rem;
+  max-width:1200px;
+  margin:0 auto;
+}
+.hero-left{}
+.hero-greeting{font-size:1.1rem;font-weight:500;color:var(--gray);margin-bottom:1rem;}
+.hero-title{
+  font-size:clamp(3.5rem,6vw,5.5rem);
+  font-weight:800;
+  line-height:1.05;
+  letter-spacing:-0.03em;
+  margin-bottom:1.5rem;
+}
+.hero-title span{color:var(--purple);}
+.hero-desc{font-size:1.1rem;color:var(--gray);line-height:1.7;max-width:420px;margin-bottom:2.5rem;font-weight:400;}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;}
+.btn-fill{
+  background:var(--purple);color:#fff;
+  padding:0.8rem 2rem;border-radius:50px;
+  font-size:0.95rem;font-weight:600;
+  text-decoration:none;transition:opacity 0.2s;
+}
+.btn-fill:hover{opacity:0.85;}
+.btn-outline{
+  background:#fff;color:var(--dark);
+  padding:0.8rem 2rem;border-radius:50px;
+  font-size:0.95rem;font-weight:600;border:2px solid var(--border);
+  text-decoration:none;transition:border-color 0.2s;
+}
+.btn-outline:hover{border-color:#ccc;}
+
+.hero-right{display:flex;justify-content:center;align-items:center;}
+.hero-photo-wrap{
+  width:380px;height:380px;
+  border-radius:50%;
+  border:2px solid var(--purple-light);
+  overflow:hidden;
+  background:var(--light-gray);
+  display:flex;align-items:center;justify-content:center;
+  position:relative;
+}
+.hero-photo-placeholder{
+  display:flex;flex-direction:column;align-items:center;gap:0.75rem;
+  color:#bbb;
+}
+.hero-photo-placeholder svg{width:64px;height:64px;opacity:0.5;}
+.hero-photo-placeholder p{font-size:0.85rem;font-weight:500;color:#bbb;text-align:center;padding:0 2rem;}
+
+/* SHARED SECTION */
+.section{padding:6rem 5rem;max-width:1200px;margin:0 auto;}
+.section-tag{
+  display:inline-block;
+  background:var(--purple-light);color:var(--purple);
+  font-size:0.8rem;font-weight:700;
+  padding:0.35rem 1rem;border-radius:50px;
+  letter-spacing:0.04em;
+  margin-bottom:1rem;
+}
+.section-title{
+  font-size:clamp(2rem,3.5vw,3rem);
+  font-weight:800;letter-spacing:-0.02em;
+  line-height:1.15;margin-bottom:0.5rem;
+}
+.section-sub{font-size:1rem;color:var(--gray);margin-bottom:3rem;max-width:520px;}
+
+/* DIVIDER */
+.divider{height:1px;background:var(--border);margin:0 5rem;}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start;margin-top:3rem;}
+.about-text p{color:var(--gray);margin-bottom:1.1rem;line-height:1.75;font-size:0.97rem;}
+.skills-list{display:grid;grid-template-columns:1fr 1fr;gap:2rem;}
+.skill-cat h4{font-size:0.78rem;font-weight:700;color:var(--purple);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.75rem;}
+.skill-cat ul{list-style:none;}
+.skill-cat li{font-size:0.92rem;color:var(--gray);padding:0.3rem 0;border-bottom:1px solid var(--border);}
+
+/* PROJECTS */
+.projects-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:3rem;}
+.proj-card{
+  background:#fff;border:1.5px solid var(--border);
+  border-radius:16px;padding:2rem;
+  transition:box-shadow 0.25s,border-color 0.25s,transform 0.25s;
+  cursor:default;
+}
+.proj-card:hover{
+  box-shadow:0 8px 32px rgba(123,47,255,0.08);
+  border-color:rgba(123,47,255,0.25);
+  transform:translateY(-4px);
+}
+.proj-card.featured{grid-column:span 2;}
+.proj-card.featured .proj-inner{display:grid;grid-template-columns:1fr auto;gap:2rem;align-items:start;}
+.proj-number{font-size:0.78rem;font-weight:700;color:#ccc;letter-spacing:0.1em;margin-bottom:0.75rem;}
+.proj-name{font-size:1.3rem;font-weight:800;letter-spacing:-0.02em;margin-bottom:0.6rem;color:var(--dark);}
+.proj-desc{font-size:0.9rem;color:var(--gray);line-height:1.65;margin-bottom:1.25rem;}
+.proj-tags{display:flex;flex-wrap:wrap;gap:0.4rem;}
+.proj-tags span{
+  font-size:0.75rem;font-weight:600;
+  background:var(--light-gray);color:#555;
+  padding:0.25rem 0.7rem;border-radius:50px;
+}
+.proj-badge{
+  background:var(--purple-light);color:var(--purple);
+  font-size:0.72rem;font-weight:700;
+  padding:0.25rem 0.8rem;border-radius:50px;
+  letter-spacing:0.05em;
+  white-space:nowrap;
+  align-self:flex-start;
+}
+
+/* EXPERIENCE */
+.exp-list{margin-top:3rem;}
+.exp-row{
+  display:grid;grid-template-columns:200px 1fr;gap:3rem;
+  padding:2.25rem 0;border-bottom:1px solid var(--border);
+}
+.exp-row:first-child{border-top:1px solid var(--border);}
+.exp-date{font-size:0.85rem;font-weight:600;color:var(--gray);}
+.exp-company{font-size:0.78rem;font-weight:700;color:var(--purple);margin-top:0.25rem;letter-spacing:0.04em;}
+.exp-role{font-size:1.1rem;font-weight:800;letter-spacing:-0.01em;margin-bottom:0.35rem;}
+.exp-detail{font-size:0.9rem;color:var(--gray);line-height:1.65;}
+
+/* CONTACT */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start;margin-top:3rem;}
+.contact-desc{font-size:1.05rem;color:var(--gray);line-height:1.75;margin-bottom:2rem;}
+.contact-links{display:flex;flex-direction:column;gap:0.6rem;}
+.contact-links a{
+  display:flex;align-items:center;gap:0.6rem;
+  font-size:0.9rem;font-weight:500;color:var(--dark);
+  text-decoration:none;padding:0.75rem 1rem;
+  border:1.5px solid var(--border);border-radius:10px;
+  transition:border-color 0.2s,background 0.2s;
+}
+.contact-links a:hover{border-color:rgba(123,47,255,0.3);background:var(--purple-light);}
+.contact-links a .arrow{margin-left:auto;color:var(--purple);font-weight:700;}
+
+.cert-box h4{font-size:0.78rem;font-weight:700;color:var(--purple);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:1rem;}
+.cert-box ul{list-style:none;display:flex;flex-direction:column;gap:0;}
+.cert-box li{
+  font-size:0.88rem;color:var(--gray);
+  padding:0.65rem 0;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:0.6rem;
+}
+.cert-box li::before{content:'✦';font-size:0.55rem;color:var(--purple);flex-shrink:0;}
+
+/* FOOTER */
+footer{
+  background:var(--dark);color:#fff;
+  padding:3rem 5rem;
+  display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:1rem;
+}
+footer p{font-size:0.85rem;color:#aaa;}
+footer p span{color:var(--purple);}
+.footer-links{display:flex;gap:2rem;}
+.footer-links a{font-size:0.85rem;color:#aaa;text-decoration:none;transition:color 0.2s;}
+.footer-links a:hover{color:#fff;}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity 0.6s ease,transform 0.6s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+@media(max-width:768px){
+  nav{padding:1rem 1.5rem;}
+  #hero{grid-template-columns:1fr;padding:6rem 1.5rem 4rem;min-height:auto;gap:2rem;}
+  .hero-right{order:-1;}
+  .hero-photo-wrap{width:200px;height:200px;}
+  .section{padding:4rem 1.5rem;}
+  .divider{margin:0 1.5rem;}
+  .about-grid,.contact-grid{grid-template-columns:1fr;gap:2.5rem;}
+  .projects-grid{grid-template-columns:1fr;}
+  .proj-card.featured{grid-column:span 1;}
+  .proj-card.featured .proj-inner{grid-template-columns:1fr;}
+  .exp-row{grid-template-columns:1fr;gap:0.5rem;}
+  footer{flex-direction:column;padding:2rem 1.5rem;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#hero" class="nav-logo">Rupasri<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#about" class="active">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact" class="nav-contact">Get In Touch</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div style="max-width:1200px;margin:0 auto;">
+  <section id="hero">
+    <div class="hero-left">
+      <p class="hero-greeting">Hey, I'm Rupasri 👋</p>
+      <h1 class="hero-title"><span>Data Analyst</span><br></h1>
+      <p class="hero-desc">Final-year CS student turning data into clear insights and ideas into clean, user-friendly interfaces.</p>
+      <div class="hero-btns">
+        <a href="#contact" class="btn-fill">Get In Touch</a>
+        <a href="#projects" class="btn-outline">Browse Projects</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-photo-wrap">
+        <div class="hero-photo-placeholder">
+          <img src="WhatsApp Image 2026-03-26 at 22.19.06.jpeg" alt="Rupasri" class="hero-photo">
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="divider"></div>
+
+<!-- ABOUT -->
+<div class="section reveal" id="about">
+  <span class="section-tag">ABOUT ME</span>
+  <h2 class="section-title">A bit about my story.</h2>
+  <p class="section-sub">Who I am, what I do, and what I'm looking for.</p>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>I'm a final-year B.Tech Computer Science (Data Science) student at MVGR College of Engineering, Vizianagaram — graduating in 2026.</p>
+      <p>I work at the intersection of data and design. On the data side, I build dashboards and visual reports in Power BI and Excel that help people make faster, clearer decisions. On the design side, I design mobile UIs in Figma — turning ideas into structured, user-friendly screens.</p>
+      <p>I completed a Data Analytics Job Simulation with Deloitte and a Tech Stack internship at Edygrad where I worked with real datasets. I'm currently looking for an internship in data analytics, business analysis, or UI/UX design.</p>
+      <div style="margin-top:1.75rem;">
+        <a href="mailto:yerrarupasri@gmail.com" class="btn-fill" style="display:inline-block;">Say Hello →</a>
+      </div>
+    </div>
+    <div class="skills-list">
+      <div class="skill-cat">
+        <h4>Analytics & BI</h4>
+        <ul>
+          <li>Power BI</li><li>Dashboard Design</li><li>KPI Reporting</li><li>Microsoft Excel</li><li>SQL</li>
+        </ul>
+      </div>
+      <div class="skill-cat">
+        <h4>Design</h4>
+        <ul>
+          <li>Figma</li><li>Wireframing</li><li>Prototyping</li><li>Mobile UI</li><li>User Flows</li>
+        </ul>
+      </div>
+      <div class="skill-cat">
+        <h4>Data & Code</h4>
+        <ul>
+          <li>Python</li><li>Pandas & NumPy</li><li>Scikit-learn</li><li>Matplotlib</li><li>Flask</li>
+        </ul>
+      </div>
+      <div class="skill-cat">
+        <h4>Soft Skills</h4>
+        <ul>
+          <li>Data Storytelling</li><li>Communication</li><li>Collaboration</li><li>Attention to Detail</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- PROJECTS -->
+<div class="section reveal" id="projects">
+  <span class="section-tag">PROJECTS</span>
+  <h2 class="section-title">Things I've built.</h2>
+  <p class="section-sub">A selection of my design and data projects.</p>
+  <div class="projects-grid">
+
+    <div class="proj-card featured">
+      <div class="proj-inner">
+        <div>
+          <p class="proj-number">01 — FEATURED</p>
+          <h3 class="proj-name">Pet Care Mobile App</h3>
+          <p class="proj-desc">A complete mobile app UI designed in Figma. Features a Home dashboard with personalised greeting, pet status card (last fed, walked, medication), and quick-action shortcuts — plus an Explore screen with recipe cards, category navigation, and nutritional safety notes. Built with a warm, consistent design system.</p>
+          <div class="proj-tags">
+            <span>Figma</span><span>Mobile UI</span><span>Prototyping</span><span>Component Design</span><span>User Flow</span>
+          </div>
+        </div>
+        <span class="proj-badge">UI / UX Design</span>
+      </div>
+    </div>
+
+    <div class="proj-card">
+      <p class="proj-number">02 — DATA ANALYTICS</p>
+      <h3 class="proj-name">Sales BI Dashboard</h3>
+      <p class="proj-desc">Interactive Power BI dashboard with drill-down KPI reporting — covering revenue trends, regional breakdown, and customer segmentation. Automated data prep with Python, cutting manual work by ~60%.</p>
+      <div class="proj-tags"><span>Power BI</span><span>Python</span><span>SQL</span><span>Excel</span><span>Pandas</span></div>
+    </div>
+
+    <div class="proj-card">
+      <p class="proj-number">03 — ML / NLP</p>
+      <h3 class="proj-name">Plagiarism Detection System</h3>
+      <p class="proj-desc">AI-powered content similarity system using Sentence-BERT (text) and ResNet-50 (images) to detect plagiarism in academic submissions. High-precision results validated on labelled ground truth.</p>
+      <div class="proj-tags"><span>Python</span><span>NLP</span><span>Sentence-BERT</span><span>CNN</span><span>Flask</span></div>
+    </div>
+
+    <div class="proj-card">
+      <p class="proj-number">04 — MACHINE LEARNING</p>
+      <h3 class="proj-name">Emotion Detection</h3>
+      <p class="proj-desc">Multi-source emotion classification from text, audio, and image inputs using ML classifiers. Benchmarked models with accuracy, precision, recall, and F1-score comparison reports.</p>
+      <div class="proj-tags"><span>Python</span><span>Scikit-learn</span><span>Feature Eng.</span><span>Statistical Analysis</span></div>
+    </div>
+
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- EXPERIENCE -->
+<div class="section reveal" id="experience">
+  <span class="section-tag">EXPERIENCE</span>
+  <h2 class="section-title">Where I've worked.</h2>
+  <div class="exp-list">
+    <div class="exp-row">
+      <div>
+        <p class="exp-date">May – Jun 2025</p>
+        <p class="exp-company">EDYGRAD</p>
+      </div>
+      <div>
+        <h3 class="exp-role">Tech Stack Program Intern</h3>
+        <p class="exp-detail">Performed EDA on 8,000+ records using Pandas and NumPy. Built a performance evaluation dashboard comparing three ML classifiers (SVM, Decision Tree, Random Forest) achieving 98.2% accuracy. Delivered structured visualisation reports using Matplotlib and Seaborn for stakeholder review.</p>
+      </div>
+    </div>
+    <div class="exp-row">
+      <div>
+        <p class="exp-date">2022 – 2026</p>
+        <p class="exp-company">MVGR COLLEGE</p>
+      </div>
+      <div>
+        <h3 class="exp-role">B.Tech — Computer Science (Data Science)</h3>
+        <p class="exp-detail">CGPA: 7.51 / 10 · Maharaj Vijayaram Gajapathi Raj College of Engineering, Vizianagaram, AP. Studying data science, machine learning, and software development — built multiple end-to-end projects combining data analysis, ML, and UI design.</p>
+      </div>
+    </div>
+    <div class="exp-row">
+      <div>
+        <p class="exp-date">2023</p>
+        <p class="exp-company">DELOITTE</p>
+      </div>
+      <div>
+        <h3 class="exp-role">Data Analytics Job Simulation</h3>
+        <p class="exp-detail">Completed Deloitte's hands-on data analytics simulation — covering data interpretation, business reporting, and stakeholder communication. Applied analytical thinking to real-world business scenarios.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- CONTACT -->
+<div class="section reveal" id="contact">
+  <span class="section-tag">CONTACT</span>
+  <h2 class="section-title">Let's work together.</h2>
+  <div class="contact-grid">
+    <div>
+      <p class="contact-desc">I'm currently looking for internship opportunities in data analytics, business analysis, or UI/UX design. If you think I'd be a good fit — or just want to say hello — reach out!</p>
+      <div class="contact-links">
+        <a href="mailto:yerrarupasri@gmail.com">
+          <span>📧</span> yerrarupasri@gmail.com <span class="arrow">→</span>
+        </a>
+        <a href="https://linkedin.com/in/rupa-sri-b1658b259" target="_blank">
+          <span>💼</span> linkedin.com/in/rupa-sri-b1658b259 <span class="arrow">→</span>
+        </a>
+        <a href="https://github.com/rupasri-yerra" target="_blank">
+          <span>🐙</span> github.com/rupasri-yerra <span class="arrow">→</span>
+        </a>
+        <a href="tel:+917093354374">
+          <span>📱</span> +91 70933 54374 <span class="arrow">→</span>
+        </a>
+      </div>
+    </div>
+    <div class="cert-box">
+      <h4>Certifications</h4>
+      <ul>
+        <li>Data Analytics Job Simulation — Deloitte</li>
+        <li>Power BI Workshop Certification</li>
+        <li>Java Full Stack Development — Wipro Talent Next</li>
+        <li>Crash Course on Python — Google / Coursera</li>
+        <li>Data Science with Python — Brainovision</li>
+        <li>Computer Networks — Cisco Networking Academy</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>© 2025 <span>Rupasri Yerra</span>. All rights reserved.</p>
+  <div class="footer-links">
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact">Contact</a>
+  </div>
+</footer>
+
+<script>
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, {threshold:0.08, rootMargin:'0px 0px -30px 0px'});
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
